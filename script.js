@@ -93,6 +93,9 @@ function checkTodos() {
 }
 
 function updateCounter() {
+  const storedTodos = localStorage.getItem("todos")
+  const savedTodos = storedTodos ? JSON.parse(storedTodos) : [];
+  if(savedTodos.length === 0) {return}
   const count = JSON.parse(localStorage.getItem("todos")).filter(
     (todo) => todo.done === false
   ).length;
