@@ -1,3 +1,4 @@
+alert("JS is working")
 const theme = document.querySelector("#theme-button");
 const html = document.documentElement;
 const themeIcon = document.getElementById("theme-icon");
