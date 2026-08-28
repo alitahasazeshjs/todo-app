@@ -19,6 +19,7 @@ function render(renderType) {
   todoBody.innerHTML = "";
   const storedTodos = localStorage.getItem("todos")
   const savedTodos = storedTodos ? JSON.parse(storedTodos) : [];
+  if(savedTodos === []) {return;}
   savedTodos.forEach((todo) => {
     if (renderType === "active" && todo.done) {
       return;
