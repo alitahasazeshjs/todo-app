@@ -81,7 +81,7 @@ clearCompleted.addEventListener("click", () => {
   completedTab.classList.remove("active");
 });
 
-const element = document.querySelector('todo-footer-up');
+const element = document.querySelector('.todo-footer-up');
 function handleResize() {
   if(window.innerWidth > 430) {
     if(element) element.remove();
