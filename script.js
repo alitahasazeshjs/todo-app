@@ -103,7 +103,7 @@ function checkTodos() {
 
 function updateCounter() {
   if(JSON.parse(localStorage.getItem('todos')) === null) {
-  todoCounter.textContent = 0;
+    todoCounter.textContent = 0;
     return;
   }
   const count = JSON.parse(localStorage.getItem("todos")).filter(
