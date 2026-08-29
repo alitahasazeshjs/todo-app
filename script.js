@@ -81,7 +81,16 @@ clearCompleted.addEventListener("click", () => {
   completedTab.classList.remove("active");
 });
 
-allTab.addEventListener("click", () => {});
+const element = document.querySelector('todo-footer-up');
+function handleResize() {
+  if(window.innerWidth > 430) {
+    if(element) element.remove();
+  } else {
+
+  }
+}
+handleResize();
+window.addEventListener('resize', handleResize)
 
 function checkTodos() {
   const hasTodos = document.querySelectorAll(".todo-item").length > 0;
