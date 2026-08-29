@@ -1,4 +1,3 @@
-alert("JS is working")
 const theme = document.querySelector("#theme-button");
 const html = document.documentElement;
 const themeIcon = document.getElementById("theme-icon");
@@ -18,9 +17,14 @@ let todos = [];
 
 function render(renderType) {
   todoBody.innerHTML = "";
-  const storedTodos = localStorage.getItem("todos")
-  const savedTodos = storedTodos ? JSON.parse(storedTodos) : [];
-  if(savedTodos === []) {return;}
+  const storedTodos = JSON.parse(localStorage.getItem("todos"));
+  const savedTodos = storedTodos ? storedTodos : [];
+  console.log("Saved Todos: ", savedTodos);
+  if (savedTodos.length === 0) {
+    checkTodos();
+    updateCounter();
+    return;
+  }
   savedTodos.forEach((todo) => {
     if (renderType === "active" && todo.done) {
       return;
@@ -42,8 +46,8 @@ function render(renderType) {
     }
     todoBody.appendChild(todoItem);
   });
-  // checkTodos();
-  // updateCounter();
+  checkTodos();
+  updateCounter();
 }
 render();
 allTab.addEventListener("click", () => {
@@ -65,10 +69,12 @@ completedTab.addEventListener("click", () => {
   completedTab.classList.add("active");
 });
 clearCompleted.addEventListener("click", () => {
-  const clearedTodos = JSON.parse(localStorage.getItem("todos")).filter(
-    (todo) => !todo.done
-  );
-  localStorage.setItem("todos", JSON.stringify(clearedTodos));
+  if(localStorage.getItem('todos')) {
+    const clearedTodos = JSON.parse(localStorage.getItem("todos")).filter(
+      (todo) => !todo.done
+    );
+    localStorage.setItem("todos", JSON.stringify(clearedTodos));
+  }
   render();
   allTab.classList.add("active");
   activeTab.classList.remove("active");
@@ -96,9 +102,10 @@ function checkTodos() {
 }
 
 function updateCounter() {
-  const storedTodos = localStorage.getItem("todos")
-  const savedTodos = storedTodos ? JSON.parse(storedTodos) : [];
-  if(savedTodos.length === 0) {return}
+  if(JSON.parse(localStorage.getItem('todos')) === null) {
+  todoCounter.textContent = 0;
+    return;
+  }
   const count = JSON.parse(localStorage.getItem("todos")).filter(
     (todo) => todo.done === false
   ).length;
@@ -106,6 +113,9 @@ function updateCounter() {
 }
 
 todoBody.addEventListener("click", (e) => {
+  if(localStorage.getItem('todos') === null) {
+    return;
+  }
   if (
     e.target.className === "todo-delete-button" ||
     e.target.className === "delete-image"
@@ -173,7 +183,7 @@ todoAddButton.addEventListener("click", () => {
       content: newTodoContent,
     };
 
-    if (JSON.parse(localStorage.getItem("todos")).length > 0) {
+    if (localStorage.getItem('todos') && JSON.parse(localStorage.getItem("todos")).length > 0) {
       todos = JSON.parse(localStorage.getItem("todos"));
     }
     todos.push(todoObj);
